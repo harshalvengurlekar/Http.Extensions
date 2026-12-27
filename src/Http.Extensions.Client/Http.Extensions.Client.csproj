@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Extension methods for outgoing HTTP calls.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!-- The public exceptions live in Common and are compiled only here. AspNetCore gets them by referencing Client. -->
+  <ItemGroup>
+    <Compile Include="../Http.Extensions.Common/Exceptions/**/*.cs" LinkBase="Exceptions" />
+  </ItemGroup>
+
+  <Import Project="../Http.Extensions.Common/Http.Extensions.Common.props" />
+
+</Project>

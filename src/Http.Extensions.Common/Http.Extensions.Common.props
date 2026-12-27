@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Imported by every project that compiles its own internal copy of the shared source.
+    Exceptions are left out: they are public, so only Client compiles them. A second copy would be a different
+    type, and a catch block for one would not catch the other.
+  -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)**/*.cs"
+             Exclude="$(MSBuildThisFileDirectory)bin/**;$(MSBuildThisFileDirectory)obj/**;$(MSBuildThisFileDirectory)Exceptions/**"
+             LinkBase="Common" />
+    <!-- Builds the guard project, without referencing or shipping its DLL. -->
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Http.Extensions.Common.csproj"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+  </ItemGroup>
+</Project>

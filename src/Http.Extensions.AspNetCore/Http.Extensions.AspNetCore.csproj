@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Extension methods for incoming ASP.NET Core requests.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Http.Extensions.Client/Http.Extensions.Client.csproj" />
+  </ItemGroup>
+
+  <Import Project="../Http.Extensions.Common/Http.Extensions.Common.props" />
+
+</Project>

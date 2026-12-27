@@ -1,0 +1,20 @@
+#nullable enable
+Http.Extensions.Exceptions.BearerTokenFailureReason
+Http.Extensions.Exceptions.BearerTokenFailureReason.EmptyToken = 2 -> Http.Extensions.Exceptions.BearerTokenFailureReason
+Http.Extensions.Exceptions.BearerTokenFailureReason.HeaderMissing = 0 -> Http.Extensions.Exceptions.BearerTokenFailureReason
+Http.Extensions.Exceptions.BearerTokenFailureReason.NotBearerScheme = 1 -> Http.Extensions.Exceptions.BearerTokenFailureReason
+Http.Extensions.Exceptions.BearerTokenNotFoundException
+Http.Extensions.Exceptions.BearerTokenNotFoundException.BearerTokenNotFoundException(Http.Extensions.Exceptions.BearerTokenFailureReason reason) -> void
+Http.Extensions.Exceptions.BearerTokenNotFoundException.Reason.get -> Http.Extensions.Exceptions.BearerTokenFailureReason
+Http.Extensions.Exceptions.HeaderNotFoundException
+Http.Extensions.Exceptions.HeaderNotFoundException.HeaderName.get -> string!
+Http.Extensions.Exceptions.HeaderNotFoundException.HeaderNotFoundException(string! headerName) -> void
+Http.Extensions.Exceptions.HttpExtensionsException
+Http.Extensions.Exceptions.HttpExtensionsException.HttpExtensionsException(string! message) -> void
+Http.Extensions.Exceptions.HttpExtensionsException.HttpExtensionsException(string! message, System.Exception? innerException) -> void
+Http.Extensions.Exceptions.CookieNotFoundException
+Http.Extensions.Exceptions.CookieNotFoundException.CookieName.get -> string!
+Http.Extensions.Exceptions.CookieNotFoundException.CookieNotFoundException(string! cookieName) -> void
+Http.Extensions.Exceptions.ResponseAlreadyStartedException
+Http.Extensions.Exceptions.ResponseAlreadyStartedException.Operation.get -> string!
+Http.Extensions.Exceptions.ResponseAlreadyStartedException.ResponseAlreadyStartedException(string! operation) -> void

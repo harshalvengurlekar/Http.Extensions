@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove real tokens, cookie values and other secrets before posting.
+  - type: input
+    id: method
+    attributes:
+      label: Method
+      placeholder: GetCookie
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The code, and the request or response headers involved.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exception and stack trace if there is one.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Versions
+      placeholder: Http.Extensions 1.0.0-alpha, .NET 10.0.x, Ubuntu 24.04
+    validations:
+      required: true

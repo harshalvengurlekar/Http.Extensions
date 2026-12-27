@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Http.Extensions.Common/Http.Extensions.Common.csproj" />
+    <Project Path="src/Http.Extensions.Client/Http.Extensions.Client.csproj" />
+    <Project Path="src/Http.Extensions.AspNetCore/Http.Extensions.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Http.Extensions.AspNetCore.Tests/Http.Extensions.AspNetCore.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,17 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+.idea/
+*.user
+
+# Local planning documents
+/Http.Extensions-Plan.md
+/Http.Extensions-v1-API-Spec.md
+
+# Local git and pull request notes
+/GIT-AND-PR.md
+
+# Local handover notes
+/handover.md

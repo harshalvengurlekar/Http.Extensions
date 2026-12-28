@@ -1,7 +1,5 @@
 using Http.Extensions.Exceptions;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 
 namespace Http.Extensions.AspNetCore;
 
@@ -71,9 +69,7 @@ internal static class ResponseCookieWriter
 
     private static CookieOptions CreateDefaultOptions(HttpResponse response)
     {
-        // RequestServices is null when there is no host, for example in unit tests.
-        var configured = response.HttpContext.RequestServices?.GetService<IOptions<HttpExtensionsOptions>>();
-        var defaults = configured?.Value.Cookies ?? new CookieDefaultsOptions();
+        var defaults = response.HttpContext.GetHttpExtensionsOptions().Cookies;
 
         return new CookieOptions
         {

@@ -18,3 +18,11 @@ Http.Extensions.Exceptions.CookieNotFoundException.CookieNotFoundException(strin
 Http.Extensions.Exceptions.ResponseAlreadyStartedException
 Http.Extensions.Exceptions.ResponseAlreadyStartedException.Operation.get -> string!
 Http.Extensions.Exceptions.ResponseAlreadyStartedException.ResponseAlreadyStartedException(string! operation) -> void
+Http.Extensions.Exceptions.QueryParameterNotFoundException
+Http.Extensions.Exceptions.QueryParameterNotFoundException.ParameterName.get -> string!
+Http.Extensions.Exceptions.QueryParameterNotFoundException.QueryParameterNotFoundException(string! parameterName) -> void
+Http.Extensions.Exceptions.ValueConversionException
+Http.Extensions.Exceptions.ValueConversionException.TargetType.get -> System.Type!
+Http.Extensions.Exceptions.ValueConversionException.Value.get -> string?
+Http.Extensions.Exceptions.ValueConversionException.ValueConversionException(string! valueSource, string? value, System.Type! targetType, System.Exception? innerException = null) -> void
+Http.Extensions.Exceptions.ValueConversionException.ValueSource.get -> string!

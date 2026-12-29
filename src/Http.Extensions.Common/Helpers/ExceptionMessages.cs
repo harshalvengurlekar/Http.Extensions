@@ -11,6 +11,11 @@ internal static class ExceptionMessages
 
     public static string CookieNotFound(string name) => $"Cookie '{name}' was not found.";
 
+    public static string QueryParameterNotFound(string name) => $"Query parameter '{name}' was not found.";
+
+    public static string ValueConversionFailed(string source, string? value, Type targetType) =>
+        $"Could not convert {source} value '{value}' to {targetType}.";
+
     public static string ResponseAlreadyStarted(string operation) =>
         $"Cannot perform {operation} because the response has already started.";
 }

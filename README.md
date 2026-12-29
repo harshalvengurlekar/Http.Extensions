@@ -33,6 +33,10 @@ app.Run();
 | Method | On | Try version | Description |
 |---|---|---|---|
 | `GetHeader(name)` | `HttpRequest` | `TryGetHeader` | First value of a header |
+| `GetQueryValue(key)` | `HttpRequest` | `TryGetQueryValue` | First value of a query parameter |
+| `GetQueryValue<T>(key)` | `HttpRequest` | `TryGetQueryValue<T>` | Same, converted to `T` |
+| `GetQueryEnum<T>(key)` | `HttpRequest` | `TryGetQueryEnum<T>` | Same, as an enum |
+| `GetAllQueryValues()` | `HttpRequest` | | All query parameters, as a list of key-value pairs |
 | `GetBearerToken()` | `HttpRequest` | `TryGetBearerToken` | Token from `Authorization: Bearer …` |
 | `GetCookie(key)` | `HttpRequest` | `TryGetCookie` | Cookie value |
 | `SetSessionCookie(key, value)` | `HttpResponse` | | Cookie with no expiry |
@@ -56,6 +60,31 @@ if (request.TryGetHeader("X-Request-Source", out var source))
 - Names are case-insensitive.
 - A repeated header returns its first value. A comma list sent in one line is returned whole.
 - An empty header returns `""`.
+
+### Query parameters
+
+```csharp
+var search = request.GetQueryValue("q");
+var id = request.GetQueryValue<Guid>("id");
+var day = request.GetQueryEnum<DayOfWeek>("day");
+
+// 1 if the parameter is missing or not a number
+var page = request.TryGetQueryValue<int>("page", out var number) ? number : 1;
+
+foreach (var (key, value) in request.GetAllQueryValues())
+{
+    Console.WriteLine($"{key} = {value}");
+}
+```
+
+- Names are case-insensitive, and a repeated parameter returns its first value.
+- `GetAllQueryValues` returns every value: `?id=1&id=2` gives two `id` entries. Without parameters, the list is empty.
+- An empty parameter (`?q=` or `?q`) returns `""`. It can't be converted to a number, date or enum.
+- `GetQueryValue<T>` works with any type that implements `IParsable<T>`: numbers, `bool`, `Guid`, dates and times, and your own types.
+- Values are read with the invariant culture: `1.5` is one and a half, but `1,5` is 15.
+- Enums are read by name (ignoring case) or number. Undefined values and comma lists are rejected.
+- A `DateTime` with an offset is converted to UTC. A `DateTimeOffset` without an offset is read as UTC.
+- In a URL, the `+` of an offset such as `+02:00` must be sent as `%2B`, because a plain `+` means a space.
 
 ### Bearer token
 
@@ -131,6 +160,8 @@ All are in `Http.Extensions.Exceptions` and derive from `HttpExtensionsException
 | Exception | Thrown by | Details |
 |---|---|---|
 | `HeaderNotFoundException` | `GetHeader` | `HeaderName` |
+| `QueryParameterNotFoundException` | `GetQueryValue`, `GetQueryValue<T>`, `GetQueryEnum<T>` | `ParameterName` |
+| `ValueConversionException` | `GetQueryValue<T>`, `GetQueryEnum<T>` | `ValueSource`, `Value`, `TargetType` |
 | `BearerTokenNotFoundException` | `GetBearerToken` | `Reason`: `HeaderMissing`, `NotBearerScheme` or `EmptyToken` |
 | `CookieNotFoundException` | `GetCookie` | `CookieName` |
 | `ResponseAlreadyStartedException` | Cookie writes and deletes | `Operation` |

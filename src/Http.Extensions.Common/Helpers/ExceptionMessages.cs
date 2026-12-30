@@ -6,6 +6,8 @@ internal static class ExceptionMessages
     public const string NotBearerScheme = "The Authorization header does not use the Bearer scheme.";
     public const string EmptyBearerToken = "The Bearer token is empty.";
     public const string BearerTokenNotFound = "No Bearer token was found.";
+    public const string DeviceTypeNotDetected =
+        "The request has no User-Agent or Client Hint headers, so the device type can't be detected.";
 
     public static string HeaderNotFound(string name) => $"Header '{name}' was not found.";
 

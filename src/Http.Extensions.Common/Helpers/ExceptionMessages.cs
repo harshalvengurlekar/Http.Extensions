@@ -16,6 +16,14 @@ internal static class ExceptionMessages
     public static string ValueConversionFailed(string source, string? value, Type targetType) =>
         $"Could not convert {source} value '{value}' to {targetType}.";
 
+    public static string InvalidClientIpAddress(IReadOnlyDictionary<string, string> invalidValues) =>
+        $"No client IP header holds a valid IP address: {string.Join(", ", invalidValues.Select(header => $"{header.Key} '{header.Value}'"))}.";
+
+    public static string ClientIpAddressNotFound(IReadOnlyList<string> checkedHeaders) =>
+        checkedHeaders.Count == 0
+            ? "The connection has no remote IP address, and no client IP headers are configured."
+            : $"The connection has no remote IP address, and these headers are not present: {string.Join(", ", checkedHeaders)}.";
+
     public static string ResponseAlreadyStarted(string operation) =>
         $"Cannot perform {operation} because the response has already started.";
 }

@@ -37,6 +37,7 @@ app.Run();
 | `GetQueryValue<T>(key)` | `HttpRequest` | `TryGetQueryValue<T>` | Same, converted to `T` |
 | `GetQueryEnum<T>(key)` | `HttpRequest` | `TryGetQueryEnum<T>` | Same, as an enum |
 | `GetAllQueryValues()` | `HttpRequest` | | All query parameters, as a list of key-value pairs |
+| `GetClientIpAddress()` | `HttpRequest` | `TryGetClientIpAddress` | IP address of the client |
 | `GetBearerToken()` | `HttpRequest` | `TryGetBearerToken` | Token from `Authorization: Bearer …` |
 | `GetCookie(key)` | `HttpRequest` | `TryGetCookie` | Cookie value |
 | `SetSessionCookie(key, value)` | `HttpResponse` | | Cookie with no expiry |
@@ -85,6 +86,32 @@ foreach (var (key, value) in request.GetAllQueryValues())
 - Enums are read by name (ignoring case) or number. Undefined values and comma lists are rejected.
 - A `DateTime` with an offset is converted to UTC. A `DateTimeOffset` without an offset is read as UTC.
 - In a URL, the `+` of an offset such as `+02:00` must be sent as `%2B`, because a plain `+` means a space.
+
+### Client IP address
+
+```csharp
+var ipAddress = request.GetClientIpAddress();
+
+if (request.TryGetClientIpAddress(out var optionalIpAddress))
+{
+    Console.WriteLine(optionalIpAddress);
+}
+```
+
+By default this is the connection's remote IP address. Behind a proxy, that is the proxy's address, so list the headers in which your proxy sends the client's:
+
+```csharp
+builder.Services.Configure<HttpExtensionsOptions>(options =>
+{
+    options.ClientIp.Headers = ["CF-Connecting-IP", "X-Forwarded-For"];
+});
+```
+
+- Headers are checked in order, and the first valid IP address is returned. If none of them is present, the remote IP address is used.
+- If headers are present but none is valid, `GetClientIpAddress` throws. It doesn't fall back to the remote IP address.
+- In a comma list, only the first entry is used. Ports are removed, and `::ffff:1.2.3.4` is returned as `1.2.3.4`.
+
+> **Security:** only list headers that your proxy **overwrites**. Many proxies add to the `X-Forwarded-For` that the client sent, so its first entry can be faked. In that case, leave `Headers` empty and use ASP.NET Core's [forwarded headers middleware](https://learn.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer), which updates the remote IP address from trusted proxies only.
 
 ### Bearer token
 
@@ -162,6 +189,8 @@ All are in `Http.Extensions.Exceptions` and derive from `HttpExtensionsException
 | `HeaderNotFoundException` | `GetHeader` | `HeaderName` |
 | `QueryParameterNotFoundException` | `GetQueryValue`, `GetQueryValue<T>`, `GetQueryEnum<T>` | `ParameterName` |
 | `ValueConversionException` | `GetQueryValue<T>`, `GetQueryEnum<T>` | `ValueSource`, `Value`, `TargetType` |
+| `InvalidClientIpAddressException` | `GetClientIpAddress` | `InvalidValues` |
+| `ClientIpAddressNotFoundException` | `GetClientIpAddress` | `CheckedHeaders` |
 | `BearerTokenNotFoundException` | `GetBearerToken` | `Reason`: `HeaderMissing`, `NotBearerScheme` or `EmptyToken` |
 | `CookieNotFoundException` | `GetCookie` | `CookieName` |
 | `ResponseAlreadyStartedException` | Cookie writes and deletes | `Operation` |

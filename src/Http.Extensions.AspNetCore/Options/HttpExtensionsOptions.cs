@@ -8,6 +8,9 @@ namespace Http.Extensions.AspNetCore;
 /// </example>
 public sealed class HttpExtensionsOptions
 {
+    /// <summary>Where the client's IP address is read from.</summary>
+    public ClientIpOptions ClientIp { get; } = new();
+
     /// <summary>The defaults used when setting and deleting cookies.</summary>
     public CookieDefaultsOptions Cookies { get; } = new();
 }

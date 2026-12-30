@@ -32,3 +32,5 @@ Http.Extensions.Exceptions.ClientIpAddressNotFoundException.ClientIpAddressNotFo
 Http.Extensions.Exceptions.InvalidClientIpAddressException
 Http.Extensions.Exceptions.InvalidClientIpAddressException.InvalidClientIpAddressException(System.Collections.Generic.IReadOnlyDictionary<string!, string!>! invalidValues) -> void
 Http.Extensions.Exceptions.InvalidClientIpAddressException.InvalidValues.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Http.Extensions.Exceptions.DeviceTypeNotDetectedException
+Http.Extensions.Exceptions.DeviceTypeNotDetectedException.DeviceTypeNotDetectedException() -> void

@@ -26,3 +26,9 @@ Http.Extensions.Exceptions.ValueConversionException.TargetType.get -> System.Typ
 Http.Extensions.Exceptions.ValueConversionException.Value.get -> string?
 Http.Extensions.Exceptions.ValueConversionException.ValueConversionException(string! valueSource, string? value, System.Type! targetType, System.Exception? innerException = null) -> void
 Http.Extensions.Exceptions.ValueConversionException.ValueSource.get -> string!
+Http.Extensions.Exceptions.ClientIpAddressNotFoundException
+Http.Extensions.Exceptions.ClientIpAddressNotFoundException.CheckedHeaders.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Http.Extensions.Exceptions.ClientIpAddressNotFoundException.ClientIpAddressNotFoundException(System.Collections.Generic.IReadOnlyList<string!>! checkedHeaders) -> void
+Http.Extensions.Exceptions.InvalidClientIpAddressException
+Http.Extensions.Exceptions.InvalidClientIpAddressException.InvalidClientIpAddressException(System.Collections.Generic.IReadOnlyDictionary<string!, string!>! invalidValues) -> void
+Http.Extensions.Exceptions.InvalidClientIpAddressException.InvalidValues.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!

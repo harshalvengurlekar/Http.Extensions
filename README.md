@@ -38,6 +38,7 @@ app.Run();
 | `GetQueryEnum<T>(key)` | `HttpRequest` | `TryGetQueryEnum<T>` | Same, as an enum |
 | `GetAllQueryValues()` | `HttpRequest` | | All query parameters, as a list of key-value pairs |
 | `GetClientIpAddress()` | `HttpRequest` | `TryGetClientIpAddress` | IP address of the client |
+| `GetDeviceType()` | `HttpRequest` | `TryGetDeviceType` | `Desktop`, `Mobile`, `Tablet`, `Bot` or `Unknown` |
 | `GetBearerToken()` | `HttpRequest` | `TryGetBearerToken` | Token from `Authorization: Bearer …` |
 | `GetCookie(key)` | `HttpRequest` | `TryGetCookie` | Cookie value |
 | `SetSessionCookie(key, value)` | `HttpResponse` | | Cookie with no expiry |
@@ -112,6 +113,44 @@ builder.Services.Configure<HttpExtensionsOptions>(options =>
 - In a comma list, only the first entry is used. Ports are removed, and `::ffff:1.2.3.4` is returned as `1.2.3.4`.
 
 > **Security:** only list headers that your proxy **overwrites**. Many proxies add to the `X-Forwarded-For` that the client sent, so its first entry can be faked. In that case, leave `Headers` empty and use ASP.NET Core's [forwarded headers middleware](https://learn.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer), which updates the remote IP address from trusted proxies only.
+
+### Device type
+
+```csharp
+var deviceType = request.GetDeviceType();
+
+if (request.TryGetDeviceType(out var type) && type == DeviceType.Mobile)
+{
+    Console.WriteLine("Sent from a phone");
+}
+```
+
+- The type is detected from the `User-Agent` and `Sec-CH-UA-Mobile` headers, once per request. It is a best guess, because clients can send any `User-Agent`.
+- A device that isn't recognized, such as `curl`, is `Unknown`. `GetDeviceType` only throws if the request has no `User-Agent` or Client Hint headers at all.
+- iPads with iPadOS 13 or later are usually `Desktop`, because Safari sends the `User-Agent` of a Mac.
+- Android devices that don't send `Mobile`, such as TVs and some apps on phones, are `Tablet`.
+
+To recognize more devices, or to correct a result, add your own keywords or regular expressions:
+
+```csharp
+builder.Services.Configure<HttpExtensionsOptions>(options =>
+{
+    options.DeviceDetection.BotKeywords = ["UptimeChecker"];
+    options.DeviceDetection.MobileKeywords = ["Dalvik"]; // Android apps
+    options.DeviceDetection.TabletPatterns = [@"\bWH-\d{4}\b"]; // for example WH-1234
+});
+```
+
+- `Bot`, `Tablet`, `Mobile` and `Desktop` each have a `Keywords` and a `Patterns` list.
+- A keyword is plain text that the `User-Agent` contains. A pattern is a regular expression that matches any part of it. Both ignore case.
+- Patterns use .NET's `NonBacktracking` mode, so no `User-Agent` can make them slow. It doesn't support lookarounds (`(?<!…)`, `(?=…)`), backreferences and atomic groups. An unsupported pattern throws `ArgumentException` when the options are first used, or at startup if you add `builder.Services.AddOptions<HttpExtensionsOptions>().ValidateOnStart()`.
+- Both are checked before the built-in rules, in the order bot, tablet, mobile, desktop.
+
+To replace the detection completely, implement `IDeviceDetector` and register it:
+
+```csharp
+builder.Services.AddSingleton<IDeviceDetector, MyDeviceDetector>();
+```
 
 ### Bearer token
 
@@ -191,6 +230,7 @@ All are in `Http.Extensions.Exceptions` and derive from `HttpExtensionsException
 | `ValueConversionException` | `GetQueryValue<T>`, `GetQueryEnum<T>` | `ValueSource`, `Value`, `TargetType` |
 | `InvalidClientIpAddressException` | `GetClientIpAddress` | `InvalidValues` |
 | `ClientIpAddressNotFoundException` | `GetClientIpAddress` | `CheckedHeaders` |
+| `DeviceTypeNotDetectedException` | `GetDeviceType` | |
 | `BearerTokenNotFoundException` | `GetBearerToken` | `Reason`: `HeaderMissing`, `NotBearerScheme` or `EmptyToken` |
 | `CookieNotFoundException` | `GetCookie` | `CookieName` |
 | `ResponseAlreadyStartedException` | Cookie writes and deletes | `Operation` |

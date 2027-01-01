@@ -34,3 +34,5 @@ Http.Extensions.Exceptions.InvalidClientIpAddressException.InvalidClientIpAddres
 Http.Extensions.Exceptions.InvalidClientIpAddressException.InvalidValues.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
 Http.Extensions.Exceptions.DeviceTypeNotDetectedException
 Http.Extensions.Exceptions.DeviceTypeNotDetectedException.DeviceTypeNotDetectedException() -> void
+Http.Extensions.Exceptions.HeaderForwardingConfigurationException
+Http.Extensions.Exceptions.HeaderForwardingConfigurationException.HeaderForwardingConfigurationException(string! message, System.Exception? innerException = null) -> void
